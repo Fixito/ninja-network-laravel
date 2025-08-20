@@ -13,7 +13,7 @@ export default function CreateNinja() {
         <Layout>
             <div className="mx-auto max-w-2xl">
                 <div className="mb-6">
-                    <Link href="/ninjas" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+                    <Link href={route('ninjas.index')} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
                         <ArrowLeft className="h-4 w-4" />
                         Retour aux ninjas
                     </Link>
@@ -44,7 +44,7 @@ export default function CreateNinja() {
                                     Créer le ninja
                                 </Button>
                                 <Button variant="outline" asChild>
-                                    <Link href="/ninjas">Annuler</Link>
+                                    <Link href={route('ninjas.index')}>Annuler</Link>
                                 </Button>
                             </div>
                         </form>

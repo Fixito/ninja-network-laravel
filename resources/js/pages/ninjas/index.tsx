@@ -26,7 +26,7 @@ export default function Index({ ninjas }: Props) {
                         <p className="text-muted-foreground">Découvrez tous les ninjas de votre réseau</p>
                     </div>
                     <Button asChild>
-                        <Link href="/ninjas/create" className="inline-flex items-center gap-2">
+                        <Link href={route('ninjas.create')} className="inline-flex items-center gap-2">
                             <Plus className="h-4 w-4" />
                             Créer un ninja
                         </Link>
@@ -55,7 +55,7 @@ export default function Index({ ninjas }: Props) {
 
                                 <CardContent>
                                     <Button variant="outline" size="sm" asChild className="w-full">
-                                        <Link href={`/ninjas/${id}`}>Voir les détails</Link>
+                                        <Link href={route('ninjas.show', id)}>Voir les détails</Link>
                                     </Button>
                                 </CardContent>
                             </Card>
@@ -72,7 +72,7 @@ export default function Index({ ninjas }: Props) {
 
                         <CardContent>
                             <Button asChild>
-                                <Link href="/ninjas/create" className="inline-flex items-center gap-2">
+                                <Link href={route('ninjas.create')} className="inline-flex items-center gap-2">
                                     <Plus className="h-4 w-4" />
                                     Créer un ninja
                                 </Link>

@@ -10,8 +10,13 @@ export default function Navbar() {
                     </div>
                     <ul className="flex gap-4">
                         <li>
-                            <Link href="/ninjas" className="hover:underline">
-                                Accueil
+                            <Link href={route('ninjas.index')} className="hover:underline">
+                                Ninjas
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href={route('ninjas.create')} className="hover:underline">
+                                Créer un ninja
                             </Link>
                         </li>
                     </ul>
