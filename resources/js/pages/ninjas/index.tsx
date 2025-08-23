@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Plus, User } from 'lucide-react';
 
+import LaravelPagination from '@/components/laravel-pagination';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -12,8 +13,25 @@ interface Ninja {
     skill: number;
 }
 
+interface PaginatedNinjas {
+    data: Ninja[];
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    total: number;
+    from: number;
+    to: number;
+    next_page_url?: string;
+    prev_page_url?: string;
+    links: {
+        url?: string;
+        label: string;
+        active: boolean;
+    }[];
+}
+
 interface Props {
-    ninjas: Ninja[];
+    ninjas: PaginatedNinjas;
 }
 
 export default function Index({ ninjas }: Props) {
@@ -34,7 +52,7 @@ export default function Index({ ninjas }: Props) {
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {ninjas.map(({ id, name, skill }) => {
+                    {ninjas.data.map(({ id, name, skill }) => {
                         const isHighlighted = skill && skill > 70;
 
                         return (
@@ -63,7 +81,7 @@ export default function Index({ ninjas }: Props) {
                     })}
                 </div>
 
-                {ninjas.length === 0 && (
+                {ninjas.data.length === 0 && (
                     <Card className="py-12 text-center">
                         <CardHeader>
                             <CardTitle>Aucun ninja trouvé</CardTitle>
@@ -79,6 +97,15 @@ export default function Index({ ninjas }: Props) {
                             </Button>
                         </CardContent>
                     </Card>
+                )}
+
+                {ninjas.total > ninjas.per_page && (
+                    <div className="space-y-4">
+                        <div className="text-center text-sm text-muted-foreground">
+                            Affichage de {ninjas.from} à {ninjas.to} sur {ninjas.total} ninjas
+                        </div>
+                        <LaravelPagination links={ninjas.links} />
+                    </div>
                 )}
             </div>
         </Layout>

@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ninja;
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class NinjaController extends Controller
 {
     public function index() {
-        $ninjas = Ninja::orderBy('created_at', 'desc')->get();
+        $ninjas = Ninja::orderBy('created_at', 'desc')->paginate(10);
         return Inertia::render('ninjas/index', [
         'ninjas' => $ninjas
     ]);
