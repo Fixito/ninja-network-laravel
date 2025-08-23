@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->integer('skill');
             $table->string('bio');
+            $table->foreignId('dojo_id')->constrained()->onDelete('cascade');
         });
     }
 
