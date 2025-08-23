@@ -46,4 +46,11 @@ class NinjaController extends Controller
 
         return redirect()->route('ninjas.index')->with('success', 'Ninja créé avec succès !');
     }
+
+    public function destroy($id) {
+        $ninja = Ninja::findOrFail($id);
+        $ninja->delete();
+
+        return redirect()->route('ninjas.index')->with('success', 'Ninja supprimé avec succès !');
+    }
 }
