@@ -1,5 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
+import { useEffect } from 'react';
+import { toast } from 'sonner';
 
 import LaravelPagination from '@/components/laravel-pagination';
 import NinjaCard from '@/components/ninja-card';
@@ -12,9 +14,19 @@ import { type PaginatedNinjas } from '@/types/ninja';
 
 interface Props {
     ninjas: PaginatedNinjas;
+    flash?: {
+        success?: string;
+        error?: string;
+    };
 }
 
-export default function Index({ ninjas }: Props) {
+export default function Index({ ninjas, flash }: Props) {
+    useEffect(() => {
+        if (flash?.success) {
+            toast.success(flash.success);
+        }
+    }, [flash]);
+
     return (
         <Layout>
             <div className="flex min-h-[calc(100dvh-4rem)] flex-col space-y-4">
